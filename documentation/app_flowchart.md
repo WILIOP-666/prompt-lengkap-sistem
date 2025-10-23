@@ -1,0 +1,16 @@
+flowchart TD
+    LoginScreen[User Login] --> RoleCheck{User Role}
+    RoleCheck -->|Student| StudentHome[Student Dashboard]
+    RoleCheck -->|Admin| AdminPanel[Admin Dashboard]
+    RoleCheck -->|Owner| OwnerPanel[Owner Dashboard]
+    StudentHome -->|View Points| ViewPoints[Points Screen]
+    StudentHome -->|Scan NFC| NFCCheck[Attendance NFC Scan]
+    AdminPanel -->|Manage Attendance| AttendanceReport[Attendance Reports]
+    AdminPanel -->|Manage Classes| ClassManagement[Class Management]
+    AdminPanel -->|Adjust Points| PointsAdjustment[Manual Points Adjustment]
+    AdminPanel -->|Manage Merchandise| Merchandise[Merchandise Management]
+    OwnerPanel -->|View Analytics| AnalyticsDashboard[Analytics Overview]
+    AnalyticsDashboard --> PointsTrend[Points Trends]
+    AnalyticsDashboard --> EngagementMetrics[Engagement Metrics]
+    AnalyticsDashboard --> AttendanceStats[Attendance Statistics]
+    RoleCheck -->|Guest| AccessDenied[Access Denied]
